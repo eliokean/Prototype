@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeniusPay — Aide &amp; Support</title>
+  <style>
+    :root {
+      --page-bg: #F3F5FA;
+      --card: #FFFFFF;
+      --border: #EAEDF4;
+      --text: #12172B;
+      --muted: #8890A6;
+      --muted-2: #B2B8C9;
+      --primary: #2F6FF6;
+      --primary-soft: #EAF1FF;
+      --navy-1: #101B3D;
+      --navy-2: #24337A;
+      --green-bg: #E6F8EC;
+      --green-tx: #1FA34D;
+      --radius-lg: 20px;
+      --radius-md: 13px;
+    }
+
+    * { box-sizing: border-box; transition: background-color 0.2s ease, color 0.2s ease; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .app {
+      display: grid;
+      grid-template-columns: 216px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 26px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .logo { display:flex; align-items:center; gap:9px; font-size:16.5px; font-weight:800; letter-spacing:-.01em; padding:2px 6px 26px; }
+    .logo .mark { width:26px; height:26px; border-radius:8px; background: linear-gradient(135deg, var(--primary), var(--navy-2)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:800; }
+    .logo .pay { color: var(--primary); }
+    .nav-section { margin-bottom: 20px; }
+    .nav-title { font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); padding:0 8px; margin-bottom:10px; }
+    .nav-item { display:flex; align-items:center; gap:11px; padding:9px 8px; border-radius:9px; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:1px; }
+    .nav-item.active { color: var(--text); font-weight:700; background: var(--primary-soft); }
+
+    .main { padding: 28px 34px 40px; }
+    .topbar { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+    .search { flex:1; max-width:420px; background:#F4F6FA; border:1px solid var(--border); border-radius:11px; padding:10px 15px; font-size:13px; color:var(--muted-2); display:flex; align-items:center; gap:9px; }
+    .top-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .profile { display:flex; align-items:center; gap:9px; padding-left:8px; border-left:1px solid var(--border); }
+    .profile .avatar { width:34px; height:34px; border-radius:50%; background: linear-gradient(135deg, var(--primary), var(--navy-2)); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .profile .info b { display:block; font-size:12.5px; font-weight:700; line-height:1.3; }
+    .profile .info span { display:block; font-size:11px; color:var(--muted); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-soft), #ffffff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;
+    }
+    .hero h1 { margin:0 0 8px; font-size:24px; letter-spacing:-.02em; }
+    .hero p { margin:0; color:var(--muted); line-height:1.6; max-width:700px; }
+    .btn-secondary {
+      background:#fff; border:1px solid var(--border); padding:10px 14px; border-radius:11px; font-size:12.5px; font-weight:700; color:var(--text); display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+    }
+
+    .chat-shell {
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+      align-items:start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(16,27,61,0.04);
+    }
+    .chat-box { display:flex; flex-direction:column; gap:12px; }
+    .bubble {
+      display:flex; align-items:flex-start; gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .bubble.bot { background: var(--primary-soft); color: var(--navy-1); }
+    .bubble.user { background: #F4F6FA; color: var(--text); justify-content:flex-end; }
+    .bubble .avatar {
+      width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0;
+    }
+    .bubble.bot .avatar { background: var(--primary); color:#fff; }
+    .bubble.user .avatar { background: var(--navy-1); color:#fff; }
+
+    .faq-list { display:flex; flex-direction:column; gap:10px; }
+    .faq-item {
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fff;
+      overflow:hidden;
+    }
+    .faq-question {
+      width:100%;
+      border:none;
+      background:none;
+      text-align:left;
+      padding:13px 14px;
+      font-size:13px;
+      font-weight:700;
+      color:var(--text);
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      transition: color 0.2s ease;
+    }
+    .faq-question:hover { color: var(--primary); }
+    .faq-question span { color:var(--primary); font-size:13px; }
+    .faq-answer {
+      display:none;
+      padding:0 14px 14px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+    .faq-item.active .faq-answer { display:block; }
+    .faq-item.active .faq-question span { transform:rotate(45deg); }
+
+    .knowledge-list { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+    .knowledge-item { border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .knowledge-item strong { display:block; margin-bottom:4px; font-size:13px; }
+    .knowledge-item span { color:var(--muted); font-size:12px; line-height:1.6; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display:none; }
+      .main { padding:20px; }
+      .chat-shell { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><span class="mark">GP</span>Genius<span class="pay">Pay</span></div>
+      <div class="nav-section">
+        <div class="nav-title">Navigation</div>
+        <a class="nav-item" href="genius-pay-equipe-v3.html">🏠 Tableau de bord</a>
+        <a class="nav-item active" href="#">💬 Aide &amp; Support</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="search">🔎 Rechercher dans l’aide...</div>
+        <div class="top-right">
+          <div class="profile">
+            <div class="avatar">FN</div>
+            <div class="info"><b>Fidel N'Zoué</b><span>fidel@geniuspay.ci</span></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div>
+          <h1>Aide &amp; Support</h1>
+          <p>Cette page sert d’assistance via une base de connaissances qui agit comme un assistant conversationnel pour répondre à vos questions.</p>
+        </div>
+        <a class="btn-secondary" href="genius-pay-equipe-v3.html">← Retour au tableau de bord</a>
+      </section>
+
+      <div class="chat-shell">
+        <div class="card chat-box">
+          <div class="bubble bot">
+            <div class="avatar">AI</div>
+            <div>Bonjour ! Je peux vous aider avec les paramètres de compte, les transferts de propriété, les notifications ou encore les accès aux applications.</div>
+          </div>
+          <div class="bubble user">
+            <div>Comment configurer les notifications ?</div>
+            <div class="avatar">FN</div>
+          </div>
+          <div class="bubble bot">
+            <div class="avatar">AI</div>
+            <div>Vous pouvez aller dans Paramètres du compte → Notifications pour activer les alertes e-mail, WhatsApp et SMS.</div>
+          </div>
+
+          <div class="knowledge-list">
+            <div class="knowledge-item">
+              <strong>Articles recommandés</strong>
+              <span>Connexion et sécurité, gestion des accès, suivi des paiements, configuration des abonnements.</span>
+            </div>
+            <div class="knowledge-item">
+              <strong>Besoin d’un contact humain ?</strong>
+              <span>Notre équipe support est disponible pour vous accompagner sur les cas sensibles et les demandes complexes.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px; font-size:16px;">FAQ</h3>
+          <div class="faq-list">
+            <div class="faq-item active">
+              <button class="faq-question" type="button">Comment créer un nouveau service ? <span>+</span></button>
+              <div class="faq-answer">Vous pouvez cliquer sur “+ Créer” dans la section “Mes applications”, puis choisir entre LinkPay, API ou Abonnement selon votre besoin.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button">Comment gérer un transfert de propriété ? <span>+</span></button>
+              <div class="faq-answer">Dans la section Paramètres du compte, ouvrez “Transferts de propriété” pour consulter les demandes en cours et suivre leur statut.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button">Comment configurer les notifications ? <span>+</span></button>
+              <div class="faq-answer">Accédez à Paramètres du compte puis à “Notifications” pour activer ou désactiver les alertes par e-mail, WhatsApp et SMS.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button">Comment modifier mon profil ? <span>+</span></button>
+              <div class="faq-answer">Dans Paramètres du compte, choisissez “Mon Profil” pour mettre à jour vos informations personnelles, votre mot de passe et vos préférences de connexion.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.classList.contains('active');
+
+        document.querySelectorAll('.faq-item').forEach((entry) => {
+          entry.classList.remove('active');
+        });
+
+        if (!isOpen) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

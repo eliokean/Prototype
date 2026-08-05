@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeniusPay — Boutique Kate</title>
+  <style>
+    :root {
+      --page-bg: #F3F5FA;
+      --card: #FFFFFF;
+      --border: #EAEDF4;
+      --text: #12172B;
+      --muted: #8890A6;
+      --muted-2: #B2B8C9;
+      --primary: #2F6FF6;
+      --primary-soft: #EAF1FF;
+      --navy-1: #101B3D;
+      --navy-2: #24337A;
+      --accent-lime: #D8E7FF;
+      --accent-blue: #7FB1FF;
+      --accent-soft: #EEF5FF;
+      --accent-dark: #294885;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #eef2f8 0%, #f6f8fb 100%);
+      color: var(--text);
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .app {
+      min-height: 100vh;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+
+    .frame {
+      width: 100%;
+      min-height: 100vh;
+      background: #f5f7fb;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      overflow: hidden;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .sidebar {
+      background: #f8f9fd;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--navy-1);
+    }
+    .brand .mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #F98D97, #F2707D);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-item:hover { background: var(--primary-soft); color: var(--primary); }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(47, 111, 246, 0.12), rgba(47, 111, 246, 0.06));
+      color: var(--primary);
+    }
+    .nav-item .ico {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .upgrade {
+      margin-top: auto;
+      background: linear-gradient(180deg, #fff, #f7f9ff);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(16, 27, 61, 0.06);
+    }
+    .upgrade .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
+    .upgrade h3 { margin: 0 0 6px; font-size: 16px; }
+    .upgrade p { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .upgrade button {
+      width: 100%;
+      border: none;
+      background: #111;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .main {
+      padding: 24px 26px 30px;
+      background: #f5f7fb;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .topbar .title {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(16, 27, 61, 0.04);
+      min-width: 260px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 14px rgba(16, 27, 61, 0.04);
+    }
+    .app-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-switcher select {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 36px 9px 12px;
+      border-radius: 999px;
+      min-width: 220px;
+      box-shadow: 0 4px 14px rgba(16, 27, 61, 0.04);
+      cursor: pointer;
+    }
+    .app-switcher select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(47, 111, 246, 0.12);
+    }
+    .title h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .chip, .avatar-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .avatar-chip .avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F98D97, #F2707D);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 20px rgba(16, 27, 61, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card.highlight {
+      background: linear-gradient(135deg, #dce9ff, #f8fbff);
+      border-color: rgba(47,111,246,0.12);
+    }
+    .stat-card .mini-icon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .stat-card .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .stat-card .value {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 3px;
+    }
+    .stat-card .sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .panel {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(16, 27, 61, 0.05);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .card-header .filters {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f4f6fb;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 240px;
+      padding-top: 12px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .bars {
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+    }
+    .bar {
+      width: 26px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, #91B5FF, #2F6FF6);
+    }
+    .bar.light {
+      background: linear-gradient(180deg, #D7F440, #B7D52D);
+    }
+    .bar-col .month {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .donut {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--accent-lime) 0 44%,
+        var(--primary) 44% 68%,
+        #A0B8FF 68% 100%
+      );
+      position: relative;
+      box-shadow: inset 0 0 0 18px rgba(255,255,255,0.58);
+    }
+    .donut::after {
+      content: '';
+      position: absolute;
+      inset: 28px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1;
+      text-align: center;
+    }
+    .donut-center strong { font-size: 20px; }
+    .donut-center span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .legend {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .legend-item .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+    .legend-item .value {
+      margin-left: auto;
+      color: var(--muted);
+    }
+
+    .progress {
+      width: 100%;
+      height: 4px;
+      background: #eef2f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    .support-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--navy-2));
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(47,111,246,0.3);
+    }
+    .support-fab:hover { box-shadow: 0 12px 32px rgba(47,111,246,0.35); transform: translateY(-2px); }
+
+    @media (max-width: 980px) {
+      .stats-grid, .panel { grid-template-columns: 1fr 1fr; }
+      .panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app { padding: 14px; }
+      .frame { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 16px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .topbar { flex-direction: column; align-items: stretch; }
+      .top-actions { justify-content: space-between; }
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .chart-row { gap: 6px; }
+      .bar { width: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="frame">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">EC</div>
+          <div>Boutique Kate</div>
+        </div>
+
+        <div class="nav-item active"><span class="ico">🏠</span> Accueil</div>
+        <div class="nav-item"><span class="ico">🔑</span> Mes clés</div>
+        <div class="nav-item"><span class="ico">🪝</span> WebHooks</div>
+        <div class="nav-item"><span class="ico">📦</span> Mes abonnements</div>
+        <div class="nav-item"><span class="ico">💸</span> Cashout</div>
+        <div class="nav-item"><span class="ico">⚙️</span> Paramètres</div>
+
+        <div class="upgrade">
+          <div class="icon">📱</div>
+          <p>Gérez votre équipe et vos accès depuis l'app GeniusPay mobile.</p>
+          <button>Voir l'app</button>
+          <div class="store-row" style="margin-top: 10px; display:flex; gap:6px;">
+            <div class="store-btn" style="flex:1; text-align:center; background:#fff; border:1px solid var(--border); border-radius:9px; padding:7px 0; font-size:10px; font-weight:800; color:var(--muted);">App Store</div>
+            <div class="store-btn" style="flex:1; text-align:center; background:#fff; border:1px solid var(--border); border-radius:9px; padding:7px 0; font-size:10px; font-weight:800; color:var(--muted);">Google Play</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <div class="title">
+            <h1>Analytique — Boutique Kate</h1>
+            <div class="tag">2 nouveaux</div>
+          </div>
+
+          <a class="back-link" href="genius-pay-equipe-v3.html">← Retour au dashboard</a>
+
+          <div class="app-switcher">
+            <select id="appSwitcher">
+              <option value="app-boutique-kate.html" selected>Boutique Kate</option>
+              <option value="app-linkpay.html">LinkPay</option>
+              <option value="app-geniusflow.html">GeniusFlow SaaS</option>
+            </select>
+          </div>
+
+          <div class="top-actions">
+            <div class="chip">⌕</div>
+            <div class="chip">🔔</div>
+            <div class="avatar-chip">
+              <div class="avatar">FN</div>
+              <span>Fidel N'Zoué</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="stats-grid">
+          <div class="stat-card highlight">
+            <div class="mini-icon">↗</div>
+            <div class="kicker">CA du mois</div>
+            <div class="value">$740.89</div>
+            <div class="sub">Sur votre boutique</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="mini-icon">↗</div>
+            <div class="kicker">Taux de conversion</div>
+            <div class="value">80%</div>
+            <div class="sub">$800 sur $1000</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="mini-icon">↗</div>
+            <div class="kicker">Commandes ce mois</div>
+            <div class="value">38</div>
+            <div class="sub">+8% vs le mois dernier</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="mini-icon">↗</div>
+            <div class="kicker">Total cumulé</div>
+            <div class="value">$8,234.19</div>
+            <div class="sub">Cette année</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="card">
+            <div class="card-header">
+              <h2>Statistiques</h2>
+              <div class="filters">
+                <div class="filter-pill">Mensuel</div>
+                <div class="filter-pill">Visiteurs</div>
+                <div class="filter-pill">Ce mois</div>
+              </div>
+            </div>
+
+            <div class="chart-row">
+              <div class="bar-col">
+                <div class="bars">
+                  <div class="bar light" style="height: 48%;"></div>
+                  <div class="bar" style="height: 70%;"></div>
+                </div>
+                <div class="month">May</div>
+              </div>
+              <div class="bar-col">
+                <div class="bars">
+                  <div class="bar light" style="height: 52%;"></div>
+                  <div class="bar" style="height: 76%;"></div>
+                </div>
+                <div class="month">Jun</div>
+              </div>
+              <div class="bar-col">
+                <div class="bars">
+                  <div class="bar light" style="height: 65%;"></div>
+                  <div class="bar" style="height: 86%;"></div>
+                </div>
+                <div class="month">Jul</div>
+              </div>
+              <div class="bar-col">
+                <div class="bars">
+                  <div class="bar light" style="height: 58%;"></div>
+                  <div class="bar" style="height: 78%;"></div>
+                </div>
+                <div class="month">Aug</div>
+              </div>
+              <div class="bar-col">
+                <div class="bars">
+                  <div class="bar light" style="height: 62%;"></div>
+                  <div class="bar" style="height: 84%;"></div>
+                </div>
+                <div class="month">Sep</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Visiteurs</h2>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut">
+                <div class="donut-center">
+                  <strong>2.3k</strong>
+                  <span>Individual</span>
+                </div>
+              </div>
+
+              <div class="legend">
+                <div class="legend-item">
+                  <span class="dot" style="background: var(--accent-lime);"></span>
+                  <span>Objectif clients</span>
+                  <span class="value">92%</span>
+                </div>
+                <div class="progress"><span style="width: 92%; background: var(--accent-lime);"></span></div>
+
+                <div class="legend-item">
+                  <span class="dot" style="background: var(--primary);"></span>
+                  <span>Objectif entreprise</span>
+                  <span class="value">67%</span>
+                </div>
+                <div class="progress"><span style="width: 67%; background: var(--primary);"></span></div>
+
+                <div class="legend-item">
+                  <span class="dot" style="background: #A0B8FF;"></span>
+                  <span>Objectif fonds</span>
+                  <span class="value">64%</span>
+                </div>
+                <div class="progress"><span style="width: 64%; background: #A0B8FF;"></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="support-fab">💬 Ticket & Support</button>
+  </div>
+
+  <script>
+    const appSwitcher = document.getElementById('appSwitcher');
+    appSwitcher?.addEventListener('change', (event) => {
+      const target = event.target.value;
+      if (target) window.location.href = target;
+    });
+  </script>
+</body>
+</html>

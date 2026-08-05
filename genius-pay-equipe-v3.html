@@ -152,14 +152,480 @@
   .btn-primary:active{ transform: translateY(0); }
   .btn-primary svg{ width:13px; height:13px; }
 
-  /* CASHFLOW */
-  .balance{ font-size:24px; font-weight:800; letter-spacing:-.02em; }
-  .balance .up{ font-size:12px; font-weight:700; color:var(--green-tx); background:var(--green-bg); padding:3px 8px; border-radius:999px; margin-left:8px; vertical-align:middle; }
-  .cf-legend{ display:flex; gap:16px; font-size:11.5px; font-weight:700; color:var(--muted); margin-top:2px; }
-  .cf-legend span{ display:inline-flex; align-items:center; gap:6px; }
-  .cf-legend i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
-  .chart-wrap{ margin-top:10px; }
-  .chart-x{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted-2); margin-top:6px; padding:0 2px; }
+  /* WALLETS OVERVIEW GRID (AVANT LES STATISTIQUES) */
+  .wallets-grid{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 0px;
+  }
+  @media (max-width: 1200px){
+    .wallets-grid{
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px){
+    .wallets-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wallet-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(16, 27, 61, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .wallet-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(16, 27, 61, 0.08);
+    border-color: rgba(47, 111, 246, 0.35);
+  }
+
+  /* FEATURED / HIGHLIGHTED CARD (PRIMARY) */
+  .wallet-card.featured{
+    background: linear-gradient(135deg, #2F6FF6 0%, #174BD6 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(47, 111, 246, 0.28);
+  }
+  .wallet-card.featured:hover{
+    box-shadow: 0 12px 30px rgba(47, 111, 246, 0.40);
+  }
+
+  .wallet-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .wallet-ic{
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #F4F6FA;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  body[data-theme="dark"] .wallet-ic{
+    background: rgba(126, 148, 201, 0.12);
+    border-color: rgba(126, 148, 201, 0.2);
+  }
+  .wallet-card.featured .wallet-ic{
+    background: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+  }
+
+  .wallet-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .wallet-badge.pos{
+    background: var(--green-bg);
+    color: var(--green-tx);
+  }
+  .wallet-badge.neg{
+    background: #FDE8EA;
+    color: #D8434E;
+  }
+  body[data-theme="dark"] .wallet-badge.neg{
+    background: rgba(216, 67, 78, 0.20);
+    color: #F87171;
+  }
+  .wallet-card.featured .wallet-badge.pos{
+    background: rgba(52, 205, 176, 0.25);
+    color: #5CF2D6;
+    border: 1px solid rgba(52, 205, 176, 0.35);
+  }
+
+  .wallet-content{
+    display: flex;
+    flex-direction: column;
+  }
+  .wallet-title{
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .wallet-card.featured .wallet-title{
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .wallet-value{
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .wallet-card.featured .wallet-value{
+    color: #FFFFFF;
+  }
+  .wallet-meta{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .wallet-card.featured .wallet-meta{
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* ANALYTICS SECTION (CUSTOMER HABBITS & PRODUCT STATISTIC) */
+  .analytics-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, 0.94fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 1080px){
+    .analytics-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* CARD 1: CUSTOMER HABBITS */
+  .habits-card{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 22px 24px;
+  }
+  .habits-legend{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 4px 0 20px;
+  }
+  .legend-item{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend-dot{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .legend-dot.seen{
+    background: #D5DAE7;
+  }
+  body[data-theme="dark"] .legend-dot.seen{
+    background: rgba(126, 148, 201, 0.38);
+  }
+  .legend-dot.sales{
+    background: var(--primary);
+  }
+
+  .habits-chart{
+    display: flex;
+    gap: 14px;
+    height: 195px;
+    position: relative;
+    margin-top: auto;
+    padding-bottom: 24px;
+  }
+  .habits-y-axis{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-2);
+    height: 165px;
+    padding-right: 4px;
+    text-align: right;
+    width: 28px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .habits-plot-area{
+    flex: 1;
+    position: relative;
+    height: 165px;
+  }
+  .habits-grid{
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .habits-grid-line{
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--border);
+  }
+  .habits-bars-container{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 10px;
+  }
+  .habits-col{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    position: relative;
+    justify-content: flex-end;
+    flex: 1;
+  }
+  .bars-group{
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 100%;
+    cursor: pointer;
+  }
+  .hbar{
+    width: 14px;
+    height: var(--h);
+    border-radius: 999px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, background-color 0.2s ease;
+    position: relative;
+  }
+  .hbar.seen{
+    background: #D5DAE7;
+  }
+  body[data-theme="dark"] .hbar.seen{
+    background: rgba(126, 148, 201, 0.28);
+  }
+  .hbar.sales{
+    background: var(--primary);
+  }
+  .bars-group:hover .hbar{
+    filter: brightness(1.08);
+    transform: scaleY(1.02);
+  }
+  .habits-col-lbl{
+    position: absolute;
+    top: 172px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-2);
+  }
+  .indicator-dot{
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #12172B;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 2px rgba(18,23,43,0.2);
+  }
+  body[data-theme="dark"] .indicator-dot{
+    background: #FFFFFF;
+    border-color: #09162F;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+  }
+
+  /* TOOLTIP ON APR BAR */
+  .habits-popover{
+    position: absolute;
+    bottom: calc(80% + 14px);
+    left: 50%;
+    transform: translateX(10px);
+    background: #12172B;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(16,27,61,0.35);
+    z-index: 20;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+    animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body[data-theme="dark"] .habits-popover{
+    background: #0B152F;
+    border: 1px solid rgba(126,148,201,0.25);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+  }
+  .habits-popover::after{
+    content: "";
+    position: absolute;
+    left: -5px;
+    bottom: 15px;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 6px solid #12172B;
+  }
+  body[data-theme="dark"] .habits-popover::after{
+    border-right-color: #0B152F;
+  }
+  .popover-row{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .pop-dot{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pop-dot.white{ background: #FFFFFF; }
+  .pop-dot.blue{ background: var(--primary); }
+  .popover-row b{ font-weight: 800; color: #FFFFFF; }
+  .popover-row span{ color: rgba(255,255,255,0.65); font-weight: 600; font-size: 11px; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateX(10px) scale(0.92); }
+    to { opacity: 1; transform: translateX(10px) scale(1); }
+  }
+
+  /* CARD 2: PRODUCT STATISTIC */
+  .stats-card{
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+  }
+  .stat-gauge-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 8px 0 18px;
+    padding: 4px 0;
+  }
+  .stat-gauge-svg{
+    width: 146px;
+    height: 146px;
+    flex-shrink: 0;
+  }
+  .stat-gauge-track{
+    fill: none;
+    stroke: #E6ECF5;
+    stroke-linecap: round;
+  }
+  body[data-theme="dark"] .stat-gauge-track{
+    stroke: rgba(126, 148, 201, 0.20);
+  }
+  .stat-gauge-val{
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s ease;
+  }
+  .stat-gauge-info{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stat-big-num{
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .stat-big-lbl{
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 4px 0 7px;
+  }
+  .stat-pill-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--green-bg);
+    color: var(--green-tx);
+  }
+  .stat-pill-badge.red{
+    background: #FBE1E5;
+    color: #D8434E;
+  }
+  body[data-theme="dark"] .stat-pill-badge.red{
+    background: rgba(242, 112, 125, 0.18);
+    color: #F2707D;
+  }
+
+  /* CATEGORY LIST */
+  .stat-cat-list{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: auto;
+  }
+  .stat-cat-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+  .stat-cat-left{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-cat-icon{
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+  }
+  .stat-cat-icon svg{
+    width: 17px;
+    height: 17px;
+  }
+  .stat-cat-right{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stat-cat-count{
+    font-weight: 800;
+    color: var(--text);
+    font-size: 13px;
+  }
 
   /* TABS + TABLE */
   .tabs{ display:flex; gap:7px; margin-bottom:16px; flex-wrap:wrap; }
@@ -188,33 +654,1155 @@
   .status.active{ background:var(--green-bg); color:var(--green-tx); }
   .status.pending{ background:var(--amber-bg); color:var(--amber-tx); }
 
-  /* small row cards */
-  .guide-flow{ position:relative; overflow:hidden; }
-  .guide-flow::before{ content:""; position:absolute; inset:0; background: radial-gradient(circle at top right, rgba(47,111,246,0.12), transparent 38%), radial-gradient(circle at bottom left, rgba(52,205,176,0.16), transparent 34%); pointer-events:none; }
-  .guide-rail{ position:relative; height:6px; border-radius:999px; background: rgba(47,111,246,0.10); margin:6px 0 14px; overflow:hidden; }
-  .guide-progress{ position:absolute; inset:0 auto 0 0; width:72%; border-radius:inherit; background: linear-gradient(90deg, var(--primary), #35cdb0); animation: progressFlow 3.8s ease-in-out infinite; }
-  .guide-flow-list{ display:grid; gap:10px; position:relative; z-index:1; }
-  .guide-step{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:12px 13px; border-radius:14px; border:1px solid var(--border); background: rgba(255,255,255,0.74); backdrop-filter: blur(8px); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
-  .guide-step:hover{ transform: translateX(4px); border-color: rgba(47,111,246,0.5); box-shadow: 0 10px 20px rgba(47,111,246,.08); }
-  .guide-step.active{ border-color: rgba(47,111,246,0.55); background: linear-gradient(90deg, rgba(47,111,246,0.08), rgba(52,205,176,0.06)); }
-  .guide-orb{ width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#fff; background: linear-gradient(135deg, var(--primary), var(--navy-2)); box-shadow: 0 8px 18px rgba(47,111,246,.22); animation: orbPulse 2.8s ease-in-out infinite; }
-  .guide-copy b{ display:block; font-size:12.8px; margin-bottom:2px; }
-  .guide-copy span{ display:block; font-size:11px; color:var(--muted); }
-  .guide-tag{ padding:5px 9px; border-radius:999px; background: var(--primary-soft); color:var(--primary); font-size:10.5px; font-weight:800; }
-  @keyframes progressFlow { 0%,100% { width: 40%; } 50% { width: 76%; } }
-  @keyframes orbPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  /* MOTION GUIDE AVEC LE GÉNIE */
+  .motion-guide-card{
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--card);
+  }
+  .motion-guide-card::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top right, rgba(47,111,246,0.12), transparent 42%),
+      radial-gradient(circle at bottom left, rgba(52,205,176,0.14), transparent 36%);
+    pointer-events: none;
+  }
 
-  /* RECENT TRANSACTIONS */
-  .tx-item{ display:flex; align-items:center; gap:11px; padding:12px 0; border-bottom:1px solid var(--border); }
-  .tx-item:last-child{ border-bottom:none; padding-bottom:0; }
-  .tx-ic{ width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; color:#fff; }
-  .tx-meta{ min-width:0; }
-  .tx-meta b{ display:block; font-size:12.5px; font-weight:700; }
-  .tx-meta span{ display:block; font-size:10.5px; color:var(--muted); margin-top:1px; }
-  .tx-amt{ margin-left:auto; font-size:12.5px; font-weight:800; white-space:nowrap; }
-  .tx-amt.pos{ color:var(--green-tx); }
-  .tx-amt.neg{ color:#D8434E; }
-  .show-all{ font-size:11.5px; font-weight:700; color:var(--primary); }
+  .motion-guide-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .motion-guide-title{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .motion-guide-title h2{
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+  }
+  .motion-guide-title p{
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .motion-guide-controls{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .motion-step-badge{
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(47, 111, 246, 0.2);
+  }
+  .motion-auto-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(47,111,246,0.12), rgba(52,205,176,0.14));
+    border: 1px solid rgba(47, 111, 246, 0.25);
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .motion-auto-btn:hover{
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(47, 111, 246, 0.25);
+    transform: scale(1.02);
+  }
+  .motion-auto-btn.playing{
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    border-color: transparent;
+    animation: autoGlow 2s infinite alternate;
+  }
+  @keyframes autoGlow{
+    0%{ box-shadow: 0 0 4px rgba(16, 185, 129, 0.4); }
+    100%{ box-shadow: 0 0 16px rgba(16, 185, 129, 0.8); }
+  }
+
+  /* GENI MOTION STAGE HERO BOX */
+  .geni-motion-hero{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, rgba(47,111,246,0.08) 0%, rgba(52,205,176,0.06) 100%);
+    border: 1px solid rgba(47,111,246,0.18);
+    border-radius: 16px;
+    padding: 12px 14px;
+    backdrop-filter: blur(10px);
+  }
+  body[data-theme="dark"] .geni-motion-hero{
+    background: linear-gradient(135deg, rgba(16,31,66,0.85) 0%, rgba(10,22,48,0.7) 100%);
+    border-color: rgba(91,162,255,0.22);
+  }
+
+  .geni-motion-avatar-box{
+    position: relative;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .geni-motion-avatar{
+    width: 100%;
+    height: 100%;
+    animation: geniFloat 3.6s ease-in-out infinite;
+    filter: drop-shadow(0 6px 14px rgba(47,111,246,0.28));
+  }
+  @keyframes geniFloat{
+    0%, 100%{ transform: translateY(0px) rotate(0deg); }
+    50%{ transform: translateY(-5px) rotate(2deg); }
+  }
+  .geni-halo{
+    fill: none;
+    stroke: url(#geniGradRing);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    animation: geniHaloSpin 12s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes geniHaloSpin{
+    100%{ transform: rotate(360deg); }
+  }
+  .geni-eyes{
+    transform-origin: 50% 45%;
+    animation: geniEyeBlink 4s infinite;
+  }
+  @keyframes geniEyeBlink{
+    0%, 94%, 98%, 100%{ transform: scaleY(1); }
+    96%{ transform: scaleY(0.1); }
+  }
+  .geni-sparkle-star{
+    animation: starPulse 2.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+  .geni-sparkle-star.s2{
+    animation-delay: 1.2s;
+  }
+  @keyframes starPulse{
+    0%, 100%{ transform: scale(0.85); opacity: 0.6; }
+    50%{ transform: scale(1.15); opacity: 1; }
+  }
+
+  .geni-motion-status-dot{
+    position: absolute;
+    bottom: 2px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10B981;
+    border: 2px solid var(--card);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    animation: statusPulse 2s infinite;
+  }
+  @keyframes statusPulse{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(1.2); }
+  }
+
+  .geni-motion-bubble{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .geni-motion-bubble-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .geni-name{
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .geni-bubble-step-badge{
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(126, 148, 201, 0.14);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .geni-motion-bubble-msg{
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text);
+    font-weight: 500;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  .geni-motion-bubble-msg b{
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* MOTION PROGRESS BAR */
+  .motion-progress-rail{
+    position: relative;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(47, 111, 246, 0.12);
+    overflow: hidden;
+    z-index: 1;
+    margin: 2px 0;
+  }
+  .motion-progress-fill{
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 33.33%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2F6FF6, #34CDB0);
+    box-shadow: 0 0 10px rgba(52, 205, 176, 0.5);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* MOTION STEP CARDS */
+  .motion-steps-list{
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    position: relative;
+    z-index: 1;
+  }
+  .m-step-card{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body[data-theme="dark"] .m-step-card{
+    background: rgba(16, 31, 66, 0.55);
+  }
+  .m-step-card:hover{
+    transform: translateX(4px);
+    border-color: rgba(47, 111, 246, 0.45);
+    box-shadow: 0 6px 16px rgba(47, 111, 246, 0.08);
+  }
+  .m-step-card.active{
+    border-color: var(--primary);
+    background: linear-gradient(90deg, rgba(47,111,246,0.09), rgba(52,205,176,0.07));
+    box-shadow: 0 6px 20px rgba(47, 111, 246, 0.12);
+    transform: scale(1.01) translateX(2px);
+  }
+  body[data-theme="dark"] .m-step-card.active{
+    background: linear-gradient(90deg, rgba(47,111,246,0.22), rgba(52,205,176,0.12));
+    border-color: #5BA2FF;
+  }
+
+  .m-step-orb{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #7E94C9, #4B6396);
+    box-shadow: 0 4px 10px rgba(126, 148, 201, 0.3);
+    transition: all 0.25s ease;
+  }
+  .m-step-card.active .m-step-orb{
+    background: linear-gradient(135deg, var(--primary), #1B45B4);
+    box-shadow: 0 6px 16px rgba(47, 111, 246, 0.35);
+    transform: scale(1.08);
+    animation: activeOrb 2s infinite ease-in-out;
+  }
+  @keyframes activeOrb{
+    0%, 100%{ transform: scale(1.08); box-shadow: 0 0 0 0 rgba(47,111,246,0.4); }
+    50%{ transform: scale(1.12); box-shadow: 0 0 0 6px rgba(47,111,246,0); }
+  }
+  .m-step-card.completed .m-step-orb{
+    background: linear-gradient(135deg, #10B981, #059669);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  }
+
+  .m-step-content{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .m-step-content b{
+    font-size: 12.8px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .m-step-content span{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .m-step-actions{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .m-step-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .m-step-btn:hover{
+    background: #1d58d8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(47, 111, 246, 0.3);
+  }
+  .m-step-btn.outline{
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  .m-step-btn.outline:hover{
+    background: var(--primary-soft);
+  }
+
+  .m-step-tag{
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: #F4F6FA;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+  body[data-theme="dark"] .m-step-tag{
+    background: rgba(126, 148, 201, 0.12);
+  }
+  .m-step-card.active .m-step-tag{
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(47, 111, 246, 0.3);
+  }
+  .m-step-card.completed .m-step-tag{
+    background: var(--green-bg);
+    color: var(--green-tx);
+    border-color: transparent;
+  }
+
+  /* MOTION GUIDE NAV FOOTER */
+  .motion-guide-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  .motion-nav-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #F4F6FA;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  body[data-theme="dark"] .motion-nav-btn{
+    background: rgba(126, 148, 201, 0.12);
+  }
+  .motion-nav-btn:hover:not(:disabled){
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .motion-nav-btn:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .motion-nav-btn.primary{
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .motion-nav-btn.primary:hover:not(:disabled){
+    background: #1d58d8;
+    box-shadow: 0 4px 12px rgba(47, 111, 246, 0.3);
+  }
+
+  .motion-nav-dots{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .m-nav-dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(126, 148, 201, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .m-nav-dot.active{
+    width: 20px;
+    border-radius: 999px;
+    background: var(--primary);
+    box-shadow: 0 0 8px rgba(47, 111, 246, 0.5);
+  }
+
+  /* FLYING GENI MOTION TOUR (GÉNIE VOYAGEUR) */
+  #flyingGeniTourOverlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 48, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 9990;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  #flyingGeniTourOverlay.active{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .geni-tour-highlight{
+    position: relative !important;
+    z-index: 9995 !important;
+    box-shadow: 0 0 0 4px var(--primary), 0 16px 45px rgba(47, 111, 246, 0.35) !important;
+    border-color: var(--primary) !important;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease !important;
+    animation: tourSectionPulse 2.4s infinite alternate !important;
+  }
+  @keyframes tourSectionPulse{
+    0%{ box-shadow: 0 0 0 4px rgba(47, 111, 246, 0.6), 0 12px 30px rgba(47, 111, 246, 0.22); }
+    100%{ box-shadow: 0 0 0 8px rgba(52, 205, 176, 0.75), 0 20px 50px rgba(52, 205, 176, 0.35); }
+  }
+
+  #flyingGeniMaster{
+    position: absolute;
+    z-index: 9999;
+    display: none;
+    align-items: flex-start;
+    gap: 14px;
+    pointer-events: auto;
+    transition: top 0.85s cubic-bezier(0.22, 1, 0.36, 1), left 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s ease;
+    max-width: 460px;
+  }
+  #flyingGeniMaster.active{
+    display: flex;
+  }
+  #flyingGeniMaster.flying{
+    transform: scale(1.08) rotate(7deg);
+  }
+  #flyingGeniMaster.flying-left{
+    transform: scale(1.08) rotate(-7deg);
+  }
+
+  .flying-geni-figure{
+    position: relative;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    animation: geniSwoopHover 3.2s ease-in-out infinite;
+  }
+  @keyframes geniSwoopHover{
+    0%, 100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-8px) rotate(3deg); }
+  }
+
+  .flying-geni-svg{
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 22px rgba(47, 111, 246, 0.45));
+  }
+
+  .flying-trail{
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 18px;
+    background: radial-gradient(ellipse at center, rgba(52, 205, 176, 0.8), rgba(47, 111, 246, 0.35) 50%, transparent 80%);
+    filter: blur(4px);
+    border-radius: 50%;
+    animation: trailGlow 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes trailGlow{
+    0%{ transform: translateX(-50%) scale(0.85); opacity: 0.5; }
+    100%{ transform: translateX(-50%) scale(1.25); opacity: 0.95; }
+  }
+
+  /* FLYING SPEECH BUBBLE */
+  .flying-geni-bubble{
+    background: var(--card);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 16px 45px rgba(16, 27, 61, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    backdrop-filter: blur(12px);
+    min-width: 290px;
+    max-width: 360px;
+    animation: bubblePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes bubblePop{
+    0%{ transform: scale(0.85); opacity: 0; }
+    100%{ transform: scale(1); opacity: 1; }
+  }
+
+  .flying-bubble-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .flying-bubble-title{
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .flying-bubble-step{
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .flying-bubble-close{
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+  .flying-bubble-close:hover{
+    background: rgba(239, 68, 68, 0.12);
+    color: #EF4444;
+  }
+
+  .flying-bubble-body{
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .flying-bubble-body b{
+    color: var(--primary);
+  }
+
+  .flying-bubble-action-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), #1B45B4);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    margin-top: 6px;
+    width: 100%;
+  }
+  .flying-bubble-action-btn:hover{
+    box-shadow: 0 4px 14px rgba(47, 111, 246, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .flying-bubble-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    margin-top: 2px;
+  }
+  .flying-btn-nav{
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #F4F6FA;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  body[data-theme="dark"] .flying-btn-nav{
+    background: rgba(126, 148, 201, 0.12);
+  }
+  .flying-btn-nav:hover:not(:disabled){
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .flying-btn-nav:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .flying-btn-nav.primary{
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .flying-btn-nav.primary:hover{
+    background: #1d58d8;
+    box-shadow: 0 4px 12px rgba(47, 111, 246, 0.3);
+  }
+  .flying-btn-auto{
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(47,111,246,0.1), rgba(52,205,176,0.12));
+    border: 1px solid rgba(47, 111, 246, 0.2);
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .flying-btn-auto.playing{
+    background: #10B981;
+    color: #fff;
+    border-color: #10B981;
+  }
+
+  .flying-dots-track{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .flying-dot{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(126, 148, 201, 0.35);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .flying-dot.active{
+    width: 14px;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+
+  /* FLOATING FAB LAUNCHER */
+  .geni-fab-launcher{
+    position: fixed;
+    bottom: 24px;
+    right: 26px;
+    z-index: 9900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #101B3D, #2F6FF6);
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 28px rgba(47, 111, 246, 0.4);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .geni-fab-launcher:hover{
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 14px 34px rgba(47, 111, 246, 0.55);
+    border-color: rgba(52, 205, 176, 0.85);
+  }
+  .geni-fab-icon{
+    font-size: 17px;
+    animation: fabIconFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes fabIconFloat{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-3px); }
+  }
+  .geni-fab-badge{
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(52, 205, 176, 0.25);
+    color: #35CDB0;
+    border: 1px solid rgba(52, 205, 176, 0.4);
+  }
+
+  /* PAYMENT METHODS CARD (REPLACING TRANSACTIONS RECENT) */
+  .paymethods-card{
+    display: flex;
+    flex-direction: column;
+  }
+  .paymethods-body{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 10px;
+  }
+  @media (max-width: 1280px) and (min-width: 1100px){
+    .paymethods-body{
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+  }
+
+  /* BUBBLE CLUSTER */
+  .pay-cluster{
+    position: relative;
+    width: 175px;
+    height: 180px;
+    flex-shrink: 0;
+    margin: 4px 0;
+  }
+  .pay-bubble{
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-weight: 800;
+    user-select: none;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, filter 0.2s ease;
+    cursor: pointer;
+  }
+  .pay-bubble:hover{
+    transform: scale(1.08);
+    z-index: 10 !important;
+    filter: brightness(1.06);
+  }
+  .pay-bubble.b-small{
+    width: 58px;
+    height: 58px;
+    top: 10px;
+    left: 8px;
+    background: #9DB0FC;
+    font-size: 12px;
+    z-index: 1;
+    box-shadow: 0 6px 18px rgba(157, 176, 252, 0.4);
+  }
+  body[data-theme="dark"] .pay-bubble.b-small{
+    background: #7B93EC;
+    box-shadow: 0 6px 18px rgba(123, 147, 236, 0.3);
+  }
+  .pay-bubble.b-large{
+    width: 106px;
+    height: 106px;
+    top: 2px;
+    right: 4px;
+    background: #2F6FF6;
+    font-size: 17.5px;
+    z-index: 2;
+    box-shadow: 0 10px 28px rgba(47, 111, 246, 0.38);
+  }
+  .pay-bubble.b-med-l{
+    width: 94px;
+    height: 94px;
+    bottom: 6px;
+    left: 4px;
+    background: #5085F8;
+    font-size: 16px;
+    z-index: 3;
+    box-shadow: 0 8px 24px rgba(80, 133, 248, 0.35);
+  }
+  .pay-bubble.b-med-r{
+    width: 74px;
+    height: 74px;
+    bottom: 10px;
+    right: 18px;
+    background: #769EFA;
+    font-size: 13.5px;
+    z-index: 2;
+    box-shadow: 0 6px 20px rgba(118, 158, 250, 0.32);
+  }
+
+  /* LIST OF PAYMENT METHODS */
+  .pay-methods-list{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+  }
+  .pay-item{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pay-item-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pay-item-label{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+  }
+  .pay-item-label b{
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pay-icon{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .pay-icon.om{ background: #FF7A00; }
+  .pay-icon.wave{ background: #1BA0E2; }
+  .pay-icon.cb{ background: #5B3CD2; font-size: 11px; }
+  .pay-icon.vb{ background: #101B3D; }
+  body[data-theme="dark"] .pay-icon.vb{ background: #2A3B68; }
+
+  .pay-item-val{
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pay-progress-bar{
+    height: 5.5px;
+    border-radius: 999px;
+    background: #EEF2F8;
+    overflow: hidden;
+    position: relative;
+  }
+  body[data-theme="dark"] .pay-progress-bar{
+    background: rgba(126, 148, 201, 0.18);
+  }
+  .pay-progress-fill{
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+  .pay-progress-fill.fill-om{ background: #2F6FF6; }
+  .pay-progress-fill.fill-wave{ background: #5085F8; }
+  .pay-progress-fill.fill-cb{ background: #769EFA; }
+  .pay-progress-fill.fill-vb{ background: #9DB0FC; }
+  body[data-theme="dark"] .pay-progress-fill.fill-vb{ background: #7B93EC; }
+
+  /* KANBAN TRANSACTIONS RECAP */
+  .kanban-section{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 24px;
+  }
+  .kanban-header-wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .kanban-toolbar{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .kanban-tabs{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #F4F6FA;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  body[data-theme="dark"] .kanban-tabs{
+    background: rgba(126, 148, 201, 0.08);
+  }
+  .k-tab{
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .k-tab:hover{
+    color: var(--text);
+  }
+  .k-tab.active{
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(16, 27, 61, 0.06);
+  }
+  body[data-theme="dark"] .k-tab.active{
+    background: #101F42;
+    color: #5BA2FF;
+  }
+  .k-tab-count{
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(126, 148, 201, 0.16);
+    color: var(--muted);
+  }
+  .k-tab.active .k-tab-count{
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .sq.sm{ width: 18px; height: 18px; font-size: 8.5px; border-radius: 5px; }
+
+  .kanban-board{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1200px){
+    .kanban-board{
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px){
+    .kanban-board{
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kanban-col{
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 400px;
+    transition: background-color 0.2s ease;
+  }
+  body[data-theme="dark"] .kanban-col{
+    background: rgba(16, 31, 66, 0.45);
+  }
+
+  .kanban-col-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .kanban-col-title{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .col-dot{
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .col-dot.pending{ background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+  .col-dot.processing{ background: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+  .col-dot.completed{ background: #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+  .col-dot.failed{ background: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+
+  .kanban-col-total{
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .kanban-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .k-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 4px rgba(16, 27, 61, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+  }
+  .k-card:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 27, 61, 0.09);
+    border-color: rgba(47, 111, 246, 0.35);
+  }
+  .k-card.hidden{
+    display: none;
+  }
+
+  .k-card-top{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .k-app-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .k-ref{
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .k-card-body{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .k-customer{
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .k-amount{
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .k-card.completed .k-amount{ color: #0F7B64; }
+  body[data-theme="dark"] .k-card.completed .k-amount{ color: #34CDB0; }
+  .k-card.failed .k-amount{ color: #D8434E; }
+  body[data-theme="dark"] .k-card.failed .k-amount{ color: #F87171; }
+
+  .k-card-bottom{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 7px;
+    border-top: 1px solid rgba(126, 148, 201, 0.14);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .k-channel{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+  .k-channel-dot{
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+  }
+  .k-channel-dot.om{ background: #FF7A00; }
+  .k-channel-dot.wave{ background: #1BA0E2; }
+  .k-channel-dot.cb{ background: #5B3CD2; }
+  .k-channel-dot.vb{ background: #101B3D; }
+  body[data-theme="dark"] .k-channel-dot.vb{ background: #7E94C9; }
+  .k-time{
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .k-desc{
+    font-size: 10.5px;
+    color: var(--muted);
+    display: block;
+    margin-top: 1px;
+  }
 
   .modal-backdrop{ position:fixed; inset:0; background:rgba(16,27,61,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:1000; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -248,7 +1836,10 @@
   .user-pill small{ color:var(--muted); font-size:10px; font-weight:700; }
 
   /* GENI ASSISTANT UX */
-  .geni-hero{ overflow:hidden; background:
+  .geni-hero{
+    overflow:hidden;
+    margin-bottom: 24px;
+    background:
       radial-gradient(circle at top right, rgba(47,111,246,0.12), transparent 38%),
       radial-gradient(circle at bottom left, rgba(52,205,176,0.12), transparent 32%),
       var(--card);
@@ -384,6 +1975,7 @@
           <h2>Votre copilote d’équipe prend le relai.</h2>
           <p>Gérez les accès, invitez vos collaborateurs et gardez chaque application alignée en un seul endroit. Le nouveau parcours Guide de gestion a été retravaillé pour être plus rapide, plus lisible et plus rassurant.</p>
           <div class="geni-quick-actions">
+            <button class="btn-primary" id="launchFlyingGeniHero" type="button" style="background: linear-gradient(135deg, var(--primary), #35CDB0); border:none; box-shadow: 0 4px 14px rgba(47,111,246,0.35);">✨ Faire voler Géni (Visite 360°)</button>
             <button class="btn-primary" id="inviteMemberBtnHero" type="button">Inviter un membre</button>
             <button class="geni-step active" type="button" data-geni-step="welcome">Bienvenue</button>
             <button class="geni-step" type="button" data-geni-step="thinking">Réflexion</button>
@@ -501,38 +2093,265 @@
 
     <div class="grid">
 
-      <!-- CASHFLOW -->
-      <div class="card full-row">
+      <!-- WALLETS OVERVIEW SECTION (CARDS DES WALLETS PAR APPLICATION) -->
+      <div class="full-row wallets-grid">
+
+        <!-- WALLET 1: SOLDE GLOBAL (FEATURED / BLUE) -->
+        <div class="wallet-card featured">
+          <div class="wallet-top">
+            <div class="wallet-ic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="M2 10h20"></path>
+                <circle cx="17" cy="15" r="1"></circle>
+              </svg>
+            </div>
+            <span class="wallet-badge pos">+2.08%</span>
+          </div>
+          <div class="wallet-content">
+            <div class="wallet-title">Solde Global Wallets</div>
+            <div class="wallet-value">18 450 000 F</div>
+            <div class="wallet-meta">Tous services vs mois dernier</div>
+          </div>
+        </div>
+
+        <!-- WALLET 2: BOUTIQUE KATE -->
+        <div class="wallet-card">
+          <div class="wallet-top">
+            <div class="wallet-ic">
+              <span class="sq red" style="width:24px;height:24px;border-radius:6px;font-size:10px;">EC</span>
+            </div>
+            <span class="wallet-badge pos">+12,4%</span>
+          </div>
+          <div class="wallet-content">
+            <div class="wallet-title">Wallet Boutique Kate</div>
+            <div class="wallet-value">8 450 000 F</div>
+            <div class="wallet-meta">Commandes vs mois dernier</div>
+          </div>
+        </div>
+
+        <!-- WALLET 3: GENIUSFLOW SAAS -->
+        <div class="wallet-card">
+          <div class="wallet-top">
+            <div class="wallet-ic">
+              <span class="sq purple" style="width:24px;height:24px;border-radius:6px;font-size:10px;">SA</span>
+            </div>
+            <span class="wallet-badge neg">-2,08%</span>
+          </div>
+          <div class="wallet-content">
+            <div class="wallet-title">Wallet GeniusFlow SaaS</div>
+            <div class="wallet-value">6 200 000 F</div>
+            <div class="wallet-meta">Abonnements vs mois dernier</div>
+          </div>
+        </div>
+
+        <!-- WALLET 4: LINKPAY -->
+        <div class="wallet-card">
+          <div class="wallet-top">
+            <div class="wallet-ic">
+              <span class="sq teal" style="width:24px;height:24px;border-radius:6px;font-size:10px;">LP</span>
+            </div>
+            <span class="wallet-badge pos">+12,1%</span>
+          </div>
+          <div class="wallet-content">
+            <div class="wallet-title">Wallet LinkPay</div>
+            <div class="wallet-value">3 800 000 F</div>
+            <div class="wallet-meta">Liens réglés vs mois dernier</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ANALYTICS SECTION (HABITUDES CLIENTS & STATISTIQUES APPLICATIONS) -->
+      <div class="full-row analytics-grid">
+
+        <!-- CARD 1: Habitudes Clients -->
+        <div class="card habits-card">
           <div class="card-head">
             <div>
-              <h2>Cashflow</h2>
+              <h2>Habitudes &amp; Flux Clients</h2>
+              <p>Suivi des visites et des encaissements clients</p>
             </div>
-            <div class="dd">Cette année ⌄</div>
+            <div class="dd">Cette année <span style="font-size:10px; margin-left:2px;">⌄</span></div>
           </div>
-          <div class="balance">28 450 000 XOF <span class="up">↑ 6%</span></div>
-          <div class="cf-legend">
-            <span><i style="background:var(--income)"></i>Encaissements</span>
-            <span><i style="background:var(--expense)"></i>Décaissements</span>
+
+          <div class="habits-legend">
+            <span class="legend-item"><i class="legend-dot seen"></i>Visites / Vues</span>
+            <span class="legend-item"><i class="legend-dot sales"></i>Encaissements</span>
           </div>
-          <div class="chart-wrap">
-            <svg viewBox="0 0 760 170" width="100%" height="170" preserveAspectRatio="none">
-              <line x1="0" y1="0" x2="760" y2="0" stroke="#F1F3F8" stroke-width="1"/>
-              <line x1="0" y1="42.5" x2="760" y2="42.5" stroke="#F1F3F8" stroke-width="1"/>
-              <line x1="0" y1="85" x2="760" y2="85" stroke="#F1F3F8" stroke-width="1"/>
-              <line x1="0" y1="127.5" x2="760" y2="127.5" stroke="#F1F3F8" stroke-width="1"/>
-              <line x1="0" y1="170" x2="760" y2="170" stroke="#F1F3F8" stroke-width="1"/>
-              <polyline fill="none" stroke="var(--income)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                points="0,110 63,90 127,120 190,70 254,95 317,55 381,80 444,60 508,100 571,75 635,50 698,88 760,60"/>
-              <polyline fill="none" stroke="var(--expense)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                points="0,140 63,130 127,150 190,110 254,135 317,100 381,120 444,95 508,140 571,115 635,90 698,125 760,105"/>
-              <circle cx="254" cy="95" r="4.5" fill="var(--income)" stroke="#fff" stroke-width="2"/>
-            </svg>
-            <div class="chart-x">
-              <span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Jun</span>
-              <span>Jul</span><span>Aoû</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span>
+
+          <div class="habits-chart">
+            <div class="habits-y-axis">
+              <span>60K</span>
+              <span>40K</span>
+              <span>20K</span>
+              <span>10K</span>
+              <span>0K</span>
+            </div>
+
+            <div class="habits-plot-area">
+              <div class="habits-grid">
+                <div class="habits-grid-line" style="top: 0%;"></div>
+                <div class="habits-grid-line" style="top: 33.3%;"></div>
+                <div class="habits-grid-line" style="top: 66.6%;"></div>
+                <div class="habits-grid-line" style="top: 83.3%;"></div>
+                <div class="habits-grid-line" style="top: 100%;"></div>
+              </div>
+
+              <div class="habits-bars-container">
+                <!-- Jan -->
+                <div class="habits-col" data-month="Jan">
+                  <div class="bars-group" title="Janvier — Visites: 24K, Encaissements: 42K">
+                    <div class="hbar seen" style="--h: 40%;"></div>
+                    <div class="hbar sales" style="--h: 70%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Jan</span>
+                </div>
+
+                <!-- Feb -->
+                <div class="habits-col" data-month="Fév">
+                  <div class="bars-group" title="Février — Visites: 53K, Encaissements: 32K">
+                    <div class="hbar seen" style="--h: 88%;"></div>
+                    <div class="hbar sales" style="--h: 53%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Fév</span>
+                </div>
+
+                <!-- Mar -->
+                <div class="habits-col" data-month="Mar">
+                  <div class="bars-group" title="Mars — Visites: 21K, Encaissements: 16K">
+                    <div class="hbar seen" style="--h: 35%;"></div>
+                    <div class="hbar sales" style="--h: 27%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Mar</span>
+                </div>
+
+                <!-- Apr (Active with Tooltip) -->
+                <div class="habits-col" data-month="Avr">
+                  <div class="habits-popover">
+                    <div class="popover-row">
+                      <span class="pop-dot white"></span>
+                      <b>43 787</b>
+                      <span>Visites</span>
+                    </div>
+                    <div class="popover-row">
+                      <span class="pop-dot blue"></span>
+                      <b>39 784</b>
+                      <span>Encaissements</span>
+                    </div>
+                  </div>
+                  <div class="bars-group" title="Avril — Visites: 43.787, Encaissements: 39.784">
+                    <div class="hbar seen" style="--h: 80%;">
+                      <span class="indicator-dot"></span>
+                    </div>
+                    <div class="hbar sales" style="--h: 62%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Avr</span>
+                </div>
+
+                <!-- May -->
+                <div class="habits-col" data-month="Mai">
+                  <div class="bars-group" title="Mai — Visites: 28K, Encaissements: 17K">
+                    <div class="hbar seen" style="--h: 47%;"></div>
+                    <div class="hbar sales" style="--h: 28%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Mai</span>
+                </div>
+
+                <!-- Jun -->
+                <div class="habits-col" data-month="Jun">
+                  <div class="bars-group" title="Juin — Visites: 36K, Encaissements: 30K">
+                    <div class="hbar seen" style="--h: 60%;"></div>
+                    <div class="hbar sales" style="--h: 50%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Jun</span>
+                </div>
+
+                <!-- Jul -->
+                <div class="habits-col" data-month="Jul">
+                  <div class="bars-group" title="Juillet — Visites: 34K, Encaissements: 18K">
+                    <div class="hbar seen" style="--h: 57%;"></div>
+                    <div class="hbar sales" style="--h: 30%;"></div>
+                  </div>
+                  <span class="habits-col-lbl">Jul</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- CARD 2: Statistiques des Applications -->
+        <div class="card stats-card">
+          <div class="card-head">
+            <div>
+              <h2>Statistiques des Applications</h2>
+              <p>Performances et répartition des ventes</p>
+            </div>
+            <div class="dd">Aujourd'hui <span style="font-size:10px; margin-left:2px;">⌄</span></div>
+          </div>
+
+          <div class="stat-gauge-box">
+            <svg class="stat-gauge-svg" viewBox="0 0 170 170" aria-label="Jauge de performance des ventes">
+              <!-- Outer Ring (r=66) - Global / Boutique Kate -->
+              <circle class="stat-gauge-track" cx="85" cy="85" r="66" stroke-width="9.5" stroke-dasharray="320 414.69" transform="rotate(-220 85 85)" />
+              <circle class="stat-gauge-val" cx="85" cy="85" r="66" stroke="var(--primary)" stroke-width="9.5" stroke-dasharray="235 414.69" transform="rotate(-220 85 85)" />
+
+              <!-- Middle Ring (r=50) - GeniusFlow SaaS -->
+              <circle class="stat-gauge-track" cx="85" cy="85" r="50" stroke-width="9.5" stroke-dasharray="242 314.16" transform="rotate(-220 85 85)" />
+              <circle class="stat-gauge-val" cx="85" cy="85" r="50" stroke="var(--primary)" stroke-width="9.5" stroke-dasharray="160 314.16" transform="rotate(-220 85 85)" />
+
+              <!-- Inner Ring (r=34) - LinkPay -->
+              <circle class="stat-gauge-track" cx="85" cy="85" r="34" stroke-width="9.5" stroke-dasharray="165 213.63" transform="rotate(-220 85 85)" />
+              <circle class="stat-gauge-val" cx="85" cy="85" r="34" stroke="#F2707D" stroke-width="9.5" stroke-dasharray="72 213.63" transform="rotate(-220 85 85)" />
+            </svg>
+
+            <div class="stat-gauge-info">
+              <div class="stat-big-num">9 829</div>
+              <div class="stat-big-lbl">Ventes globales</div>
+              <div class="stat-pill-badge">+5,34%</div>
+            </div>
+          </div>
+
+          <div class="stat-cat-list">
+            <!-- Boutique Kate -->
+            <div class="stat-cat-item">
+              <div class="stat-cat-left">
+                <span class="sq red" style="width:22px;height:22px;border-radius:6px;font-size:9.5px;">EC</span>
+                <span>Boutique Kate</span>
+              </div>
+              <div class="stat-cat-right">
+                <span class="stat-cat-count">2 487</span>
+                <span class="stat-pill-badge">+1,8%</span>
+              </div>
+            </div>
+
+            <!-- GeniusFlow SaaS -->
+            <div class="stat-cat-item">
+              <div class="stat-cat-left">
+                <span class="sq purple" style="width:22px;height:22px;border-radius:6px;font-size:9.5px;">SA</span>
+                <span>GeniusFlow SaaS</span>
+              </div>
+              <div class="stat-cat-right">
+                <span class="stat-cat-count">1 828</span>
+                <span class="stat-pill-badge">+2,3%</span>
+              </div>
+            </div>
+
+            <!-- LinkPay -->
+            <div class="stat-cat-item">
+              <div class="stat-cat-left">
+                <span class="sq teal" style="width:22px;height:22px;border-radius:6px;font-size:9.5px;">LP</span>
+                <span>LinkPay</span>
+              </div>
+              <div class="stat-cat-right">
+                <span class="stat-cat-count">1 463</span>
+                <span class="stat-pill-badge red">-1,04%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
 
       <!-- LEFT COLUMN -->
       <div class="col-left">
@@ -590,87 +2409,537 @@
           </table>
         </div>
 
-        <div class="card guide-flow">
-          <div class="card-head">
-            <div>
-              <h2 style="font-size:14.5px">Parcours guidé</h2>
-              <p>Suivez la séquence la plus claire pour sécuriser et animer votre équipe.</p>
+        <!-- CARD 3: MOTION GUIDE AVEC LE GÉNIE -->
+        <div class="card motion-guide-card">
+          <div class="motion-guide-header">
+            <div class="motion-guide-title">
+              <h2>Motion Guide avec Géni <span style="font-size:14px;">✨</span></h2>
+              <p>Votre assistant interactif pas-à-pas pour piloter votre équipe</p>
             </div>
-            <span class="dd">3 étapes</span>
+            <div class="motion-guide-controls">
+              <span class="motion-step-badge">Étape <span id="motionStepNumber">1</span> / 3</span>
+              <button class="motion-auto-btn" id="launchFlyingGeniCard" type="button" title="Faire voler Géni sur chaque section de la page">
+                ✨ Faire voler Géni
+              </button>
+              <button class="motion-auto-btn" id="toggleMotionTour" type="button" title="Lancer la visite guidée interne">
+                ▶ Visite animée
+              </button>
+            </div>
           </div>
 
-          <div class="guide-rail">
-            <div class="guide-progress"></div>
+          <!-- GENI MOTION STAGE HERO BOX -->
+          <div class="geni-motion-hero">
+            <div class="geni-motion-avatar-box">
+              <svg class="geni-motion-avatar" viewBox="0 0 100 100" id="geniMotionAvatar" aria-label="Avatar interactif Géni">
+                <defs>
+                  <linearGradient id="geniGradRing" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2F6FF6"/>
+                    <stop offset="50%" stop-color="#34CDB0"/>
+                    <stop offset="100%" stop-color="#FFB703"/>
+                  </linearGradient>
+                  <linearGradient id="geniGradBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3F7EFC"/>
+                    <stop offset="100%" stop-color="#14347F"/>
+                  </linearGradient>
+                  <radialGradient id="geniGradHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(47,111,246,0.3)"/>
+                    <stop offset="100%" stop-color="rgba(52,205,176,0)"/>
+                  </radialGradient>
+                </defs>
+                <!-- Halo Glow -->
+                <circle class="geni-halo" cx="50" cy="50" r="44"/>
+                <circle cx="50" cy="50" r="38" fill="url(#geniGradHalo)"/>
+                <!-- Floating Body -->
+                <path class="geni-body-main" d="M24,46 C24,28 35,17 50,17 C65,17 76,28 76,46 C76,64 64,80 50,80 C36,80 24,64 24,46 Z" fill="url(#geniGradBody)"/>
+                <!-- Gloss highlight -->
+                <path d="M30,28 C34,22 42,18 50,18 C44,22 38,30 35,38 C32,46 31,54 30,58 C28,46 28,34 30,28 Z" opacity="0.35" fill="#FFFFFF"/>
+                <!-- Eyes -->
+                <g class="geni-eyes" id="geniMotionEyes">
+                  <circle cx="41" cy="45" r="5.5" fill="#FFFFFF"/>
+                  <circle cx="42" cy="45" r="3.2" fill="#0A1633"/>
+                  <circle cx="40.5" cy="43.5" r="1.3" fill="#FFFFFF"/>
+
+                  <circle cx="59" cy="45" r="5.5" fill="#FFFFFF"/>
+                  <circle cx="58" cy="45" r="3.2" fill="#0A1633"/>
+                  <circle cx="56.5" cy="43.5" r="1.3" fill="#FFFFFF"/>
+                </g>
+                <!-- Smile -->
+                <path d="M43,56 Q50,62 57,56" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Antenna & Sparkles -->
+                <circle cx="50" cy="12" r="3.5" fill="#FFC837"/>
+                <line x1="50" y1="15" x2="50" y2="17" stroke="#FFC837" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Star Particles -->
+                <path class="geni-sparkle-star s1" d="M14,24 L16,28 L20,30 L16,32 L14,36 L12,32 L8,30 L12,28 Z" fill="#34CDB0"/>
+                <path class="geni-sparkle-star s2" d="M82,32 L83.5,35 L86.5,36.5 L83.5,38 L82,41 L80.5,38 L77.5,36.5 L80.5,35 Z" fill="#FFB703"/>
+              </svg>
+              <span class="geni-motion-status-dot"></span>
+            </div>
+
+            <div class="geni-motion-bubble">
+              <div class="geni-motion-bubble-head">
+                <span class="geni-name">Géni • Assistant IA</span>
+                <span class="geni-bubble-step-badge" id="geniBubbleStepBadge">Étape 1 sur 3</span>
+              </div>
+              <div class="geni-motion-bubble-msg" id="geniBubbleMsg">
+                « Bienvenue ! Pour démarrer, <b>invitez votre premier collaborateur</b> pour configurer votre équipe et déléguer la gestion. »
+              </div>
+            </div>
           </div>
 
-          <div class="guide-flow-list">
-            <div class="guide-step active">
-              <div class="guide-orb">1</div>
-              <div class="guide-copy">
-                <b>Invitez un membre</b>
-                <span>Ajoutez la personne et attribuez-lui un rôle clair.</span>
+          <!-- MOTION PROGRESS RAIL -->
+          <div class="motion-progress-rail">
+            <div class="motion-progress-fill" id="motionProgressFill"></div>
+          </div>
+
+          <!-- MOTION STEPS LIST -->
+          <div class="motion-steps-list">
+            <!-- Step 1 -->
+            <div class="m-step-card active" data-step="1">
+              <div class="m-step-orb">1</div>
+              <div class="m-step-content">
+                <b>Invitez un collaborateur</b>
+                <span>Ajoutez un membre et attribuez son adresse e-mail professionnelle.</span>
+                <div class="m-step-actions">
+                  <button class="m-step-btn" id="step1ActionBtn" type="button">Inviter un membre ↗</button>
+                </div>
               </div>
-              <span class="guide-tag">À faire</span>
+              <span class="m-step-tag">En cours</span>
             </div>
-            <div class="guide-step">
-              <div class="guide-orb">2</div>
-              <div class="guide-copy">
-                <b>Définissez les accès</b>
-                <span>Associez chaque collaborateur à l’application concernée.</span>
+
+            <!-- Step 2 -->
+            <div class="m-step-card" data-step="2">
+              <div class="m-step-orb">2</div>
+              <div class="m-step-content">
+                <b>Définissez les accès &amp; rôles</b>
+                <span>Associez les applications (Boutique Kate, SaaS, LinkPay) et droits d'accès.</span>
+                <div class="m-step-actions">
+                  <button class="m-step-btn outline" id="step2ActionBtn" type="button">Configurer les accès</button>
+                </div>
               </div>
-              <span class="guide-tag">Suivant</span>
+              <span class="m-step-tag">Suivant</span>
             </div>
-            <div class="guide-step">
-              <div class="guide-orb">3</div>
-              <div class="guide-copy">
-                <b>Validez le lancement</b>
-                <span>Confirmez au moment où les permissions sont prêtes.</span>
+
+            <!-- Step 3 -->
+            <div class="m-step-card" data-step="3">
+              <div class="m-step-orb">3</div>
+              <div class="m-step-content">
+                <b>Validez le lancement &amp; synchronisation</b>
+                <span>Confirmez les permissions pour activer les alertes et flux en direct.</span>
+                <div class="m-step-actions">
+                  <button class="m-step-btn outline" id="step3ActionBtn" type="button">Activer l'équipe ⚡</button>
+                </div>
               </div>
-              <span class="guide-tag">Prêt</span>
+              <span class="m-step-tag">Prêt</span>
             </div>
+          </div>
+
+          <!-- MOTION GUIDE FOOTER CONTROLS -->
+          <div class="motion-guide-footer">
+            <button class="motion-nav-btn prev" id="motionPrevBtn" type="button" disabled>‹ Précédent</button>
+
+            <div class="motion-nav-dots">
+              <span class="m-nav-dot active" data-step="1"></span>
+              <span class="m-nav-dot" data-step="2"></span>
+              <span class="m-nav-dot" data-step="3"></span>
+            </div>
+
+            <button class="motion-nav-btn primary next" id="motionNextBtn" type="button">Étape suivante ›</button>
           </div>
         </div>
 
       </div>
 
-      <!-- RIGHT COLUMN: RECENT TRANSACTIONS -->
+      <!-- RIGHT COLUMN: PAYMENT METHODS (MÉTHODES DE PAIEMENT) -->
       <div class="col-right">
-        <div class="card">
+        <div class="card paymethods-card">
           <div class="card-head">
-            <h2 style="font-size:14.5px">Transactions récentes</h2>
-            <span class="show-all">Tout voir</span>
+            <div>
+              <h2>Méthodes de paiement</h2>
+              <p>Répartition des flux par canal</p>
+            </div>
+            <div class="dd">Aujourd'hui <span style="font-size:10px; margin-left:2px;">⌄</span></div>
           </div>
 
-          <div class="tx-item">
-            <div class="tx-ic sq red">EC</div>
-            <div class="tx-meta"><b>Boutique Kate</b><span>Vente client · 15 Mar 2024</span></div>
-            <div class="tx-amt pos">+45 000</div>
+          <div class="paymethods-body">
+            <!-- Bubble Cluster (Left) -->
+            <div class="pay-cluster" aria-label="Graphique des méthodes de paiement">
+              <div class="pay-bubble b-small" title="Virement bancaire — 287 transactions">
+                <span>287</span>
+              </div>
+              <div class="pay-bubble b-large" title="Orange Money — 2.417 transactions">
+                <span>2.417</span>
+              </div>
+              <div class="pay-bubble b-med-l" title="Wave — 2.281 transactions">
+                <span>2.281</span>
+              </div>
+              <div class="pay-bubble b-med-r" title="Carte bancaire — 812 transactions">
+                <span>812</span>
+              </div>
+            </div>
+
+            <!-- Payment Methods List with Progress Bars (Right) -->
+            <div class="pay-methods-list">
+              <!-- Orange Money -->
+              <div class="pay-item">
+                <div class="pay-item-top">
+                  <div class="pay-item-label">
+                    <span class="pay-icon om">OM</span>
+                    <b>Orange Money</b>
+                  </div>
+                  <span class="pay-item-val">2.417</span>
+                </div>
+                <div class="pay-progress-bar">
+                  <div class="pay-progress-fill fill-om" style="width: 84%;"></div>
+                </div>
+              </div>
+
+              <!-- Wave -->
+              <div class="pay-item">
+                <div class="pay-item-top">
+                  <div class="pay-item-label">
+                    <span class="pay-icon wave">W</span>
+                    <b>Wave</b>
+                  </div>
+                  <span class="pay-item-val">2.281</span>
+                </div>
+                <div class="pay-progress-bar">
+                  <div class="pay-progress-fill fill-wave" style="width: 76%;"></div>
+                </div>
+              </div>
+
+              <!-- Carte bancaire -->
+              <div class="pay-item">
+                <div class="pay-item-top">
+                  <div class="pay-item-label">
+                    <span class="pay-icon cb">💳</span>
+                    <b>Carte bancaire</b>
+                  </div>
+                  <span class="pay-item-val">812</span>
+                </div>
+                <div class="pay-progress-bar">
+                  <div class="pay-progress-fill fill-cb" style="width: 42%;"></div>
+                </div>
+              </div>
+
+              <!-- Virement bancaire -->
+              <div class="pay-item">
+                <div class="pay-item-top">
+                  <div class="pay-item-label">
+                    <span class="pay-icon vb">VB</span>
+                    <b>Virement bancaire</b>
+                  </div>
+                  <span class="pay-item-val">287</span>
+                </div>
+                <div class="pay-progress-bar">
+                  <div class="pay-progress-fill fill-vb" style="width: 20%;"></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="tx-item">
-            <div class="tx-ic sq teal">LP</div>
-            <div class="tx-meta"><b>LinkPay</b><span>Facture réglée · 15 Mar 2024</span></div>
-            <div class="tx-amt pos">+120 000</div>
+        </div>
+      </div>
+
+      <!-- FULL-ROW: KANBAN RECAP TRANSACTIONS PAR APPLICATION -->
+      <div class="full-row card kanban-section">
+        <div class="kanban-header-wrap">
+          <div>
+            <h2>Récapitulatif des Transactions</h2>
+            <p>Vue Kanban en temps réel des flux par application et par statut</p>
           </div>
-          <div class="tx-item">
-            <div class="tx-ic" style="background:#FF7A00">OM</div>
-            <div class="tx-meta"><b>Orange Money</b><span>Retrait · 16 Mar 2024</span></div>
-            <div class="tx-amt neg">-60 000</div>
+
+          <div class="kanban-toolbar">
+            <div class="kanban-tabs" role="tablist" aria-label="Filtrer par application">
+              <button class="k-tab active" data-app-filter="all" type="button">
+                Toutes <span class="k-tab-count">11</span>
+              </button>
+              <button class="k-tab" data-app-filter="kate" type="button">
+                <span class="sq red sm">EC</span> Kate <span class="k-tab-count">5</span>
+              </button>
+              <button class="k-tab" data-app-filter="saas" type="button">
+                <span class="sq purple sm">SA</span> SaaS <span class="k-tab-count">3</span>
+              </button>
+              <button class="k-tab" data-app-filter="link" type="button">
+                <span class="sq teal sm">LP</span> LinkPay <span class="k-tab-count">3</span>
+              </button>
+            </div>
+            <div class="dd" style="cursor:pointer;">Aujourd'hui <span style="font-size:10px; margin-left:2px;">⌄</span></div>
           </div>
-          <div class="tx-item">
-            <div class="tx-ic sq purple">SA</div>
-            <div class="tx-meta"><b>GeniusFlow SaaS</b><span>Abonnement mensuel · 16 Mar 2024</span></div>
-            <div class="tx-amt neg">-25 000</div>
+        </div>
+
+        <div class="kanban-board">
+
+          <!-- COLONNE 1: EN ATTENTE -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title">
+                <span class="col-dot pending"></span>
+                <span>En attente</span>
+              </div>
+              <span class="kanban-col-total">3 • 285 000 F</span>
+            </div>
+
+            <div class="kanban-list">
+              <!-- Card 1 (Kate) -->
+              <div class="k-card pending" data-app="kate">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq red sm">EC</span>
+                    <span>Boutique Kate</span>
+                  </div>
+                  <span class="k-ref">#TX-9842</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Aïcha Koné</div>
+                  <div class="k-amount">45 000 FCFA</div>
+                  <span class="k-desc">Panier #1042 • Prêt-à-porter</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot om"></span> Orange Money</span>
+                  <span class="k-time">Il y a 4 min</span>
+                </div>
+              </div>
+
+              <!-- Card 2 (SaaS) -->
+              <div class="k-card pending" data-app="saas">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq purple sm">SA</span>
+                    <span>GeniusFlow SaaS</span>
+                  </div>
+                  <span class="k-ref">#TX-9840</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Agence Web CI</div>
+                  <div class="k-amount">180 000 FCFA</div>
+                  <span class="k-desc">Plan Business (Annuel)</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot vb"></span> Virement</span>
+                  <span class="k-time">Il y a 18 min</span>
+                </div>
+              </div>
+
+              <!-- Card 3 (LinkPay) -->
+              <div class="k-card pending" data-app="link">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq teal sm">LP</span>
+                    <span>LinkPay</span>
+                  </div>
+                  <span class="k-ref">#TX-9838</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Koffi Traoré</div>
+                  <div class="k-amount">60 000 FCFA</div>
+                  <span class="k-desc">Lien #LP-881 • Acompte prestation</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot wave"></span> Wave</span>
+                  <span class="k-time">Il y a 32 min</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="tx-item">
-            <div class="tx-ic" style="background:#1BA0E2">W</div>
-            <div class="tx-meta"><b>Wave</b><span>Dépôt · 17 Mar 2024</span></div>
-            <div class="tx-amt pos">+90 000</div>
+
+          <!-- COLONNE 2: EN COURS / TRAITEMENT -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title">
+                <span class="col-dot processing"></span>
+                <span>En traitement</span>
+              </div>
+              <span class="kanban-col-total">2 • 420 000 F</span>
+            </div>
+
+            <div class="kanban-list">
+              <!-- Card 1 (Kate) -->
+              <div class="k-card processing" data-app="kate">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq red sm">EC</span>
+                    <span>Boutique Kate</span>
+                  </div>
+                  <span class="k-ref">#TX-9835</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Marcelle Kouadio</div>
+                  <div class="k-amount">95 000 FCFA</div>
+                  <span class="k-desc">Validation 3D-Secure en cours</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot cb"></span> Carte bancaire</span>
+                  <span class="k-time">Il y a 45 min</span>
+                </div>
+              </div>
+
+              <!-- Card 2 (LinkPay) -->
+              <div class="k-card processing" data-app="link">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq teal sm">LP</span>
+                    <span>LinkPay</span>
+                  </div>
+                  <span class="k-ref">#TX-9833</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Ivoire Logistique SARL</div>
+                  <div class="k-amount">325 000 FCFA</div>
+                  <span class="k-desc">Règlement groupé transport</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot om"></span> Orange Money</span>
+                  <span class="k-time">Il y a 1h</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="tx-item">
-            <div class="tx-ic" style="background:#101B3D">VB</div>
-            <div class="tx-meta"><b>Virement bancaire</b><span>Salaires équipe · 18 Mar 2024</span></div>
-            <div class="tx-amt neg">-310 000</div>
+
+          <!-- COLONNE 3: VALIDÉES / SUCCÈS -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title">
+                <span class="col-dot completed"></span>
+                <span>Validées</span>
+              </div>
+              <span class="kanban-col-total">4 • 1 845 000 F</span>
+            </div>
+
+            <div class="kanban-list">
+              <!-- Card 1 (Kate) -->
+              <div class="k-card completed" data-app="kate">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq red sm">EC</span>
+                    <span>Boutique Kate</span>
+                  </div>
+                  <span class="k-ref">#TX-9830</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Bakary Sanogo</div>
+                  <div class="k-amount">250 000 FCFA</div>
+                  <span class="k-desc">Commande #5920 • Sacs Luxe</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot wave"></span> Wave</span>
+                  <span class="k-time">13:42</span>
+                </div>
+              </div>
+
+              <!-- Card 2 (SaaS) -->
+              <div class="k-card completed" data-app="saas">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq purple sm">SA</span>
+                    <span>GeniusFlow SaaS</span>
+                  </div>
+                  <span class="k-ref">#TX-9828</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Studio Créatif Abidjan</div>
+                  <div class="k-amount">650 000 FCFA</div>
+                  <span class="k-desc">Renouvellement annuel Pro</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot cb"></span> Carte bancaire</span>
+                  <span class="k-time">12:15</span>
+                </div>
+              </div>
+
+              <!-- Card 3 (LinkPay) -->
+              <div class="k-card completed" data-app="link">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq teal sm">LP</span>
+                    <span>LinkPay</span>
+                  </div>
+                  <span class="k-ref">#TX-9825</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Cabinet Diarra &amp; Associés</div>
+                  <div class="k-amount">820 000 FCFA</div>
+                  <span class="k-desc">Facture d'honoraires #F-204</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot vb"></span> Virement</span>
+                  <span class="k-time">11:04</span>
+                </div>
+              </div>
+
+              <!-- Card 4 (Kate) -->
+              <div class="k-card completed" data-app="kate">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq red sm">EC</span>
+                    <span>Boutique Kate</span>
+                  </div>
+                  <span class="k-ref">#TX-9822</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Fatou Bamba</div>
+                  <div class="k-amount">125 000 FCFA</div>
+                  <span class="k-desc">Commande #5918 • Robes soirée</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot om"></span> Orange Money</span>
+                  <span class="k-time">09:30</span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- COLONNE 4: ÉCHECS & LITIGES -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <div class="kanban-col-title">
+                <span class="col-dot failed"></span>
+                <span>Échecs &amp; Litiges</span>
+              </div>
+              <span class="kanban-col-total">2 • 95 000 F</span>
+            </div>
+
+            <div class="kanban-list">
+              <!-- Card 1 (Kate) -->
+              <div class="k-card failed" data-app="kate">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq red sm">EC</span>
+                    <span>Boutique Kate</span>
+                  </div>
+                  <span class="k-ref">#TX-9819</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Jean-Luc Yao</div>
+                  <div class="k-amount">35 000 FCFA</div>
+                  <span class="k-desc">Solde portefeuille insuffisant</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot wave"></span> Wave</span>
+                  <span class="k-time">08:12</span>
+                </div>
+              </div>
+
+              <!-- Card 2 (SaaS) -->
+              <div class="k-card failed" data-app="saas">
+                <div class="k-card-top">
+                  <div class="k-app-tag">
+                    <span class="sq purple sm">SA</span>
+                    <span>GeniusFlow SaaS</span>
+                  </div>
+                  <span class="k-ref">#TX-9814</span>
+                </div>
+                <div class="k-card-body">
+                  <div class="k-customer">Inès N'Guessan</div>
+                  <div class="k-amount">60 000 FCFA</div>
+                  <span class="k-desc">Carte bancaire expirée</span>
+                </div>
+                <div class="k-card-bottom">
+                  <span class="k-channel"><span class="k-channel-dot cb"></span> Carte bancaire</span>
+                  <span class="k-time">Hier 22:10</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -740,6 +3009,101 @@
     </div>
   </dialog>
 </div>
+
+<!-- OVERLAY DE VISITE GUIDÉE DU GÉNIE VOYAGEUR -->
+<div id="flyingGeniTourOverlay"></div>
+
+<!-- COMPOSANT FLOTTANT: GÉNIE VOYAGEUR EN VOL SUR LA PAGE -->
+<div id="flyingGeniMaster" aria-live="polite">
+  <div class="flying-geni-figure">
+    <svg class="flying-geni-svg" viewBox="0 0 100 100" id="flyingGeniSvg" aria-label="Géni voyageur en vol">
+      <defs>
+        <linearGradient id="flyGradRing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2F6FF6"/>
+          <stop offset="50%" stop-color="#34CDB0"/>
+          <stop offset="100%" stop-color="#FFB703"/>
+        </linearGradient>
+        <linearGradient id="flyGradBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3F7EFC"/>
+          <stop offset="100%" stop-color="#14347F"/>
+        </linearGradient>
+        <radialGradient id="flyGradHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(47,111,246,0.4)"/>
+          <stop offset="100%" stop-color="rgba(52,205,176,0)"/>
+        </radialGradient>
+      </defs>
+      <!-- Halo glow -->
+      <circle class="geni-halo" cx="50" cy="50" r="44"/>
+      <circle cx="50" cy="50" r="38" fill="url(#flyGradHalo)"/>
+      <!-- Floating Body -->
+      <path d="M24,46 C24,28 35,17 50,17 C65,17 76,28 76,46 C76,64 64,80 50,80 C36,80 24,64 24,46 Z" fill="url(#flyGradBody)"/>
+      <!-- Gloss highlight -->
+      <path d="M30,28 C34,22 42,18 50,18 C44,22 38,30 35,38 C32,46 31,54 30,58 C28,46 28,34 30,28 Z" opacity="0.35" fill="#FFFFFF"/>
+      <!-- Eyes with blink -->
+      <g class="geni-eyes">
+        <circle cx="41" cy="45" r="5.5" fill="#FFFFFF"/>
+        <circle cx="42" cy="45" r="3.2" fill="#0A1633"/>
+        <circle cx="40.5" cy="43.5" r="1.3" fill="#FFFFFF"/>
+
+        <circle cx="59" cy="45" r="5.5" fill="#FFFFFF"/>
+        <circle cx="58" cy="45" r="3.2" fill="#0A1633"/>
+        <circle cx="56.5" cy="43.5" r="1.3" fill="#FFFFFF"/>
+      </g>
+      <!-- Smile -->
+      <path d="M43,56 Q50,62 57,56" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Antenna -->
+      <circle cx="50" cy="12" r="3.5" fill="#FFC837"/>
+      <line x1="50" y1="15" x2="50" y2="17" stroke="#FFC837" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Magic stars -->
+      <path class="geni-sparkle-star s1" d="M14,24 L16,28 L20,30 L16,32 L14,36 L12,32 L8,30 L12,28 Z" fill="#34CDB0"/>
+      <path class="geni-sparkle-star s2" d="M82,32 L83.5,35 L86.5,36.5 L83.5,38 L82,41 L80.5,38 L77.5,36.5 L80.5,35 Z" fill="#FFB703"/>
+    </svg>
+    <div class="flying-trail"></div>
+  </div>
+
+  <!-- BULLE FLOTTANTE INTERACTIVE -->
+  <div class="flying-geni-bubble">
+    <div class="flying-bubble-header">
+      <div class="flying-bubble-title">
+        <span>✨</span> Géni • Guide Voyageur
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span class="flying-bubble-step" id="flyStepBadge">Étape 1 / 5</span>
+        <button class="flying-bubble-close" id="closeFlyingTour" type="button" title="Quitter la visite guidée">✕</button>
+      </div>
+    </div>
+
+    <div class="flying-bubble-body">
+      <h4 id="flyStepTitle" style="margin:0 0 4px 0; font-size:13.5px; font-weight:800; color:var(--text);">Titre de l'étape</h4>
+      <p id="flyStepText" style="margin:0; font-size:12px; line-height:1.45; color:var(--muted);">Texte explicatif du guide...</p>
+      <div id="flyStepActionWrap"></div>
+    </div>
+
+    <div class="flying-bubble-footer">
+      <button class="flying-btn-nav" id="flyPrevBtn" type="button">‹ Précédent</button>
+      
+      <div class="flying-dots-track" id="flyDotsTrack">
+        <span class="flying-dot active" data-fly-step="1"></span>
+        <span class="flying-dot" data-fly-step="2"></span>
+        <span class="flying-dot" data-fly-step="3"></span>
+        <span class="flying-dot" data-fly-step="4"></span>
+        <span class="flying-dot" data-fly-step="5"></span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="flying-btn-auto" id="flyAutoBtn" type="button" title="Mode lecture automatique">▶ Auto</button>
+        <button class="flying-btn-nav primary" id="flyNextBtn" type="button">Suivant ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOUTON FLOTTANT FIXE (LANCER LA VISITE VOYAGEUR N'IMPORTE QUAND) -->
+<button class="geni-fab-launcher" id="geniFabLauncher" type="button" title="Faire voler Géni pour une visite guidée">
+  <span class="geni-fab-icon">🧞‍♂️</span>
+  <span class="geni-fab-text">Génie Voyageur</span>
+  <span class="geni-fab-badge">Visite 360°</span>
+</button>
 
 <script>
   const inviteBtn = document.getElementById('inviteMemberBtn');
@@ -822,10 +3186,357 @@
   inviteModal?.addEventListener('click', (event) => {
     if (event.target === inviteModal) closeModal();
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && inviteModal?.classList.contains('open')) {
-      closeModal();
+  // KANBAN APP FILTERING
+  const kanbanTabs = document.querySelectorAll('[data-app-filter]');
+  const kanbanCards = document.querySelectorAll('.k-card[data-app]');
+
+  kanbanTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      kanbanTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const filter = tab.getAttribute('data-app-filter');
+      kanbanCards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-app') === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // MOTION GUIDE AVEC LE GÉNIE
+  const motionSteps = document.querySelectorAll('.m-step-card');
+  const motionProgress = document.getElementById('motionProgressFill');
+  const motionStepNumber = document.getElementById('motionStepNumber');
+  const geniBubbleStepBadge = document.getElementById('geniBubbleStepBadge');
+  const geniBubbleMsg = document.getElementById('geniBubbleMsg');
+  const motionPrevBtn = document.getElementById('motionPrevBtn');
+  const motionNextBtn = document.getElementById('motionNextBtn');
+  const motionDots = document.querySelectorAll('.m-nav-dot');
+  const toggleMotionTour = document.getElementById('toggleMotionTour');
+
+  const stepDetails = {
+    1: {
+      badge: "Étape 1 sur 3",
+      msg: "« Bienvenue ! Pour démarrer, <b>invitez votre premier collaborateur</b> pour configurer votre équipe et déléguer la gestion. »",
+      pct: "33.33%"
+    },
+    2: {
+      badge: "Étape 2 sur 3",
+      msg: "« Parfait ! Maintenant <b>définissez les accès applicatifs</b> (Boutique Kate, SaaS, LinkPay) et attribuez les rôles clés. »",
+      pct: "66.66%"
+    },
+    3: {
+      badge: "Étape 3 sur 3",
+      msg: "« Tout est prêt ! <b>Validez le lancement</b> pour synchroniser les encaissements et superviser les flux en temps réel. »",
+      pct: "100%"
     }
+  };
+
+  let currentStep = 1;
+  let autoTourInterval = null;
+
+  const goToStep = (step) => {
+    currentStep = step;
+    if (motionStepNumber) motionStepNumber.textContent = step;
+    if (geniBubbleStepBadge) geniBubbleStepBadge.textContent = stepDetails[step].badge;
+    if (geniBubbleMsg) {
+      geniBubbleMsg.style.opacity = 0;
+      geniBubbleMsg.style.transform = 'translateY(4px)';
+      setTimeout(() => {
+        geniBubbleMsg.innerHTML = stepDetails[step].msg;
+        geniBubbleMsg.style.opacity = 1;
+        geniBubbleMsg.style.transform = 'translateY(0)';
+      }, 150);
+    }
+    if (motionProgress) motionProgress.style.width = stepDetails[step].pct;
+
+    motionSteps.forEach((card, idx) => {
+      const stepIdx = idx + 1;
+      card.classList.remove('active', 'completed');
+      const tag = card.querySelector('.m-step-tag');
+      if (stepIdx < step) {
+        card.classList.add('completed');
+        if (tag) tag.textContent = "Fait ✓";
+      } else if (stepIdx === step) {
+        card.classList.add('active');
+        if (tag) tag.textContent = "En cours";
+      } else {
+        if (tag) tag.textContent = stepIdx === 2 ? "Suivant" : "Prêt";
+      }
+    });
+
+    motionDots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx + 1 === step);
+    });
+
+    if (motionPrevBtn) motionPrevBtn.disabled = step === 1;
+    if (motionNextBtn) {
+      motionNextBtn.textContent = step === 3 ? "Recommencer ↺" : "Étape suivante ›";
+    }
+  };
+
+  motionSteps.forEach((card) => {
+    card.addEventListener('click', () => {
+      const s = parseInt(card.getAttribute('data-step'), 10);
+      if (!isNaN(s)) goToStep(s);
+    });
+  });
+
+  motionDots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const s = parseInt(dot.getAttribute('data-step'), 10);
+      if (!isNaN(s)) goToStep(s);
+    });
+  });
+
+  motionPrevBtn?.addEventListener('click', () => {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  });
+
+  motionNextBtn?.addEventListener('click', () => {
+    if (currentStep < 3) {
+      goToStep(currentStep + 1);
+    } else {
+      goToStep(1);
+    }
+  });
+
+  document.getElementById('step1ActionBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openModal();
+  });
+
+  document.getElementById('step2ActionBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToStep(2);
+  });
+
+  document.getElementById('step3ActionBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    goToStep(3);
+  });
+
+  // SCRIPT DU GÉNIE VOYAGEUR (FLYING MOTION TOUR)
+  const tourSteps = [
+    {
+      target: '.wallets-grid',
+      title: '💰 Wallets & Soldes par Application',
+      text: 'Visualisez en direct vos <b>soldes consolidés</b> et ventilés par application (<i>Boutique Kate</i>, <i>GeniusFlow SaaS</i>, <i>LinkPay</i>).',
+      align: 'bottom-center'
+    },
+    {
+      target: '.habits-card',
+      title: '📊 Habitudes & Encaissements Clients',
+      text: 'Analysez les cycles d\'achat et comparez la <b>fréquence des visites</b> aux <b>encaissements effectifs</b> mois par mois.',
+      align: 'bottom-left'
+    },
+    {
+      target: '.col-left > .card:first-child',
+      title: '👥 Gestion d\'Équipe & Droits d\'Accès',
+      text: 'Invitez vos collaborateurs et attribuez des <b>rôles stricts</b> pour chaque application rattachée.',
+      actionHtml: '<button class="flying-bubble-action-btn" type="button" id="flyInviteAction">➕ Inviter un collaborateur</button>',
+      align: 'top-right'
+    },
+    {
+      target: '.paymethods-card',
+      title: '💳 Répartition des Méthodes de Paiement',
+      text: 'Suivez la part respective de chaque canal : <b>Orange Money</b>, <b>Wave</b>, <b>Carte bancaire</b> et <b>Virement</b>.',
+      align: 'top-left'
+    },
+    {
+      target: '.kanban-section',
+      title: '🚀 Suivi Kanban des Flux en Direct',
+      text: 'Gérez le cycle de vie des transactions (<i>En attente</i>, <i>En cours</i>, <i>Complété</i>, <i>Échoué</i>) et filtrez par application.',
+      actionHtml: '<button class="flying-bubble-action-btn" type="button" id="flyFinishAction">🎉 Terminer la visite guidée</button>',
+      align: 'top-right'
+    }
+  ];
+
+  let currentFlyStep = 1;
+  let flyAutoInterval = null;
+  let isTourActive = false;
+
+  const flyingMaster = document.getElementById('flyingGeniMaster');
+  const flyingOverlay = document.getElementById('flyingGeniTourOverlay');
+  const flyBadge = document.getElementById('flyStepBadge');
+  const flyTitle = document.getElementById('flyStepTitle');
+  const flyText = document.getElementById('flyStepText');
+  const flyActionWrap = document.getElementById('flyStepActionWrap');
+  const flyPrevBtn = document.getElementById('flyPrevBtn');
+  const flyNextBtn = document.getElementById('flyNextBtn');
+  const flyAutoBtn = document.getElementById('flyAutoBtn');
+  const flyDots = document.querySelectorAll('.flying-dot');
+  const closeFlyingTour = document.getElementById('closeFlyingTour');
+
+  const positionFlyingGeni = (stepIdx) => {
+    const step = tourSteps[stepIdx - 1];
+    if (!step || !flyingMaster) return;
+
+    const targetEl = document.querySelector(step.target);
+    if (!targetEl) return;
+
+    // Remove previous highlights
+    document.querySelectorAll('.geni-tour-highlight').forEach(el => el.classList.remove('geni-tour-highlight'));
+    targetEl.classList.add('geni-tour-highlight');
+
+    // Smooth scroll to target
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    setTimeout(() => {
+      const rect = targetEl.getBoundingClientRect();
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+
+      const prevLeft = parseFloat(flyingMaster.style.left || 0);
+
+      let targetTop = rect.top + scrollY - 20;
+      let targetLeft = rect.left + scrollX + 20;
+
+      if (step.align === 'top-right') {
+        targetLeft = Math.max(20, rect.right + scrollX - 440);
+        targetTop = Math.max(10, rect.top + scrollY - 40);
+      } else if (step.align === 'bottom-center') {
+        targetLeft = Math.max(20, rect.right + scrollX - 440);
+        targetTop = Math.max(10, rect.top + scrollY - 35);
+      } else if (step.align === 'bottom-left') {
+        targetLeft = Math.max(20, rect.left + scrollX + 25);
+        targetTop = Math.max(10, rect.top + scrollY + 20);
+      } else if (step.align === 'top-left') {
+        targetLeft = Math.max(20, rect.left + scrollX + 15);
+        targetTop = Math.max(10, rect.top + scrollY - 40);
+      }
+
+      // Keep within screen bounds
+      const maxLeft = Math.max(20, document.documentElement.clientWidth - 460);
+      targetLeft = Math.min(Math.max(20, targetLeft), maxLeft);
+      targetTop = Math.max(10, targetTop);
+
+      // Add flight tilt animation
+      if (prevLeft && targetLeft < prevLeft - 40) {
+        flyingMaster.classList.remove('flying');
+        flyingMaster.classList.add('flying-left');
+      } else if (prevLeft && targetLeft > prevLeft + 40) {
+        flyingMaster.classList.remove('flying-left');
+        flyingMaster.classList.add('flying');
+      }
+
+      flyingMaster.style.top = `${targetTop}px`;
+      flyingMaster.style.left = `${targetLeft}px`;
+
+      setTimeout(() => {
+        flyingMaster.classList.remove('flying', 'flying-left');
+      }, 850);
+    }, 280);
+  };
+
+  const updateFlyingContent = (stepIdx) => {
+    const step = tourSteps[stepIdx - 1];
+    if (!step) return;
+
+    if (flyBadge) flyBadge.textContent = `Étape ${stepIdx} / ${tourSteps.length}`;
+    if (flyTitle) flyTitle.textContent = step.title;
+    if (flyText) flyText.innerHTML = step.text;
+
+    if (flyActionWrap) {
+      flyActionWrap.innerHTML = step.actionHtml || '';
+      document.getElementById('flyInviteAction')?.addEventListener('click', () => {
+        openModal();
+      });
+      document.getElementById('flyFinishAction')?.addEventListener('click', () => {
+        stopFlyingTour();
+      });
+    }
+
+    if (flyPrevBtn) flyPrevBtn.disabled = stepIdx === 1;
+    if (flyNextBtn) flyNextBtn.textContent = stepIdx === tourSteps.length ? 'Terminer ✓' : 'Suivant ›';
+
+    flyDots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx + 1 === stepIdx);
+    });
+  };
+
+  const goToFlyStep = (stepIdx) => {
+    currentFlyStep = stepIdx;
+    updateFlyingContent(stepIdx);
+    positionFlyingGeni(stepIdx);
+  };
+
+  const startFlyingTour = (initialStep = 1) => {
+    isTourActive = true;
+    flyingOverlay?.classList.add('active');
+    flyingMaster?.classList.add('active');
+    goToFlyStep(initialStep);
+  };
+
+  const stopFlyingTour = () => {
+    isTourActive = false;
+    if (flyAutoInterval) {
+      clearInterval(flyAutoInterval);
+      flyAutoInterval = null;
+      if (flyAutoBtn) {
+        flyAutoBtn.classList.remove('playing');
+        flyAutoBtn.innerHTML = '▶ Auto';
+      }
+    }
+    flyingOverlay?.classList.remove('active');
+    flyingMaster?.classList.remove('active');
+    document.querySelectorAll('.geni-tour-highlight').forEach(el => el.classList.remove('geni-tour-highlight'));
+  };
+
+  document.getElementById('launchFlyingGeniHero')?.addEventListener('click', () => startFlyingTour(1));
+  document.getElementById('launchFlyingGeniCard')?.addEventListener('click', () => startFlyingTour(1));
+  document.getElementById('geniFabLauncher')?.addEventListener('click', () => {
+    if (isTourActive) {
+      stopFlyingTour();
+    } else {
+      startFlyingTour(1);
+    }
+  });
+
+  closeFlyingTour?.addEventListener('click', stopFlyingTour);
+  flyingOverlay?.addEventListener('click', stopFlyingTour);
+
+  flyPrevBtn?.addEventListener('click', () => {
+    if (currentFlyStep > 1) goToFlyStep(currentFlyStep - 1);
+  });
+
+  flyNextBtn?.addEventListener('click', () => {
+    if (currentFlyStep < tourSteps.length) {
+      goToFlyStep(currentFlyStep + 1);
+    } else {
+      stopFlyingTour();
+    }
+  });
+
+  flyDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const s = parseInt(dot.getAttribute('data-fly-step'), 10);
+      if (!isNaN(s)) goToFlyStep(s);
+    });
+  });
+
+  flyAutoBtn?.addEventListener('click', () => {
+    if (flyAutoInterval) {
+      clearInterval(flyAutoInterval);
+      flyAutoInterval = null;
+      flyAutoBtn.classList.remove('playing');
+      flyAutoBtn.innerHTML = '▶ Auto';
+    } else {
+      flyAutoBtn.classList.add('playing');
+      flyAutoBtn.innerHTML = '❚❚ Pause';
+      flyAutoInterval = setInterval(() => {
+        const next = currentFlyStep < tourSteps.length ? currentFlyStep + 1 : 1;
+        goToFlyStep(next);
+      }, 4200);
+    }
+  });
+
+  // Reposition on window resize if tour is active
+  window.addEventListener('resize', () => {
+    if (isTourActive) positionFlyingGeni(currentFlyStep);
   });
 </script>
 
